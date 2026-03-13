@@ -1,0 +1,291 @@
+/* base reset + typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #1e1e1e;
+    line-height: 1.5;
+}
+
+/* blue | black | white palette */
+:root {
+    --deep-blue: #0a3d62;
+    /* primary dark blue */
+    --medium-blue: #1e6f9f;
+    /* interactive / accent */
+    --light-blue-bg: #e6f0f9;
+    /* very light blue for backgrounds */
+    --pure-white: #ffffff;
+    --off-white: #f8fafc;
+    --charcoal: #1a1e24;
+    /* near black for text */
+    --slate: #2c3e50;
+    /* secondary text / borders */
+}
+
+/* structure */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+/* header + navigation (blue/black/white) */
+header {
+    background-color: var(--deep-blue);
+    padding: 20px 0;
+    border-bottom: 4px solid #ffffff30;
+    box-shadow: 0 4px 12px rgba(0, 20, 40, 0.1);
+}
+
+.header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo-area h1 {
+    color: white;
+    font-weight: 500;
+    font-size: 1.9rem;
+    letter-spacing: -0.5px;
+    border-left: 6px solid white;
+    padding-left: 20px;
+}
+
+.logo-area h1 span {
+    font-weight: 300;
+    color: #b3e0ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 28px;
+    font-size: 1.1rem;
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+    transition: 0.2s ease;
+}
+
+nav a:hover {
+    border-bottom-color: white;
+    opacity: 0.9;
+}
+
+/* hero — high contrast image background (blue filter) */
+.hero {
+    background: linear-gradient(rgba(10, 61, 98, 0.8), rgba(10, 61, 98, 0.9)), url('https://images.unsplash.com/photo-1548839140-29a749e1cf4d?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+    color: white;
+    padding: 90px 0;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    font-size: 3.2rem;
+    font-weight: 400;
+    max-width: 800px;
+    margin: 0 auto 18px;
+    line-height: 1.2;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hero p {
+    font-size: 1.4rem;
+    margin-bottom: 32px;
+    color: #f0f9ff;
+}
+
+.btn {
+    display: inline-block;
+    background-color: white;
+    color: var(--deep-blue);
+    font-weight: 600;
+    font-size: 1.3rem;
+    padding: 16px 48px;
+    border-radius: 60px;
+    text-decoration: none;
+    border: 2px solid white;
+    transition: 0.2s;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.8px;
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: white;
+}
+
+/* 9 sections grid (professional cards) */
+.sections-title {
+    text-align: center;
+    margin: 50px 0 30px;
+    font-size: 2.4rem;
+    font-weight: 350;
+    color: var(--deep-blue);
+    border-bottom: 3px solid var(--light-blue-bg);
+    padding-bottom: 20px;
+}
+
+.sections-title strong {
+    font-weight: 600;
+    color: var(--charcoal);
+}
+
+.grid-9 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 40px 0 60px;
+}
+
+/* card style */
+.card {
+    background: var(--pure-white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px -12px rgba(0, 40, 70, 0.15);
+    border: 1px solid #eef4f9;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 40px -12px rgba(10, 61, 98, 0.25);
+    border-color: var(--medium-blue);
+}
+
+.card-img {
+    height: 190px;
+    background-size: cover;
+    background-position: center;
+    background-color: #b3d9f0;
+    /* each image will be set via inline style (already diverse) */
+}
+
+.card-content {
+    padding: 24px 22px 28px;
+    background: white;
+    border-top: 1px solid var(--light-blue-bg);
+}
+
+.card-content h3 {
+    font-size: 1.7rem;
+    font-weight: 500;
+    color: var(--deep-blue);
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+}
+
+.card-content p {
+    color: var(--charcoal);
+    font-size: 1rem;
+    margin-bottom: 20px;
+    opacity: 0.85;
+}
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 16px;
+    color: var(--slate);
+    font-weight: 500;
+}
+
+.badge {
+    background-color: var(--light-blue-bg);
+    padding: 4px 14px;
+    border-radius: 40px;
+    color: var(--deep-blue);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* extra info bar (black/white) */
+.stats-bar {
+    background-color: var(--charcoal);
+    color: white;
+    padding: 36px 0;
+    margin: 30px 0 20px;
+    text-align: center;
+}
+
+.stats-flex {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.stat-item {
+    font-size: 2rem;
+    font-weight: 300;
+}
+
+.stat-item span {
+    display: block;
+    font-size: 1rem;
+    color: #b0d4f0;
+    margin-top: 8px;
+    letter-spacing: 1px;
+}
+
+/* footer */
+footer {
+    background-color: var(--deep-blue);
+    color: #cddbe8;
+    padding: 40px 0;
+    margin-top: 50px;
+    border-top: 6px solid white;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.footer-col p {
+    margin: 8px 0;
+}
+
+.footer-col h4 {
+    color: white;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+/* subtle adjustments */
+.hero .btn {
+    background: white;
+    color: #0a3d62;
+}
+
+.hero .btn:hover {
+    background: transparent;
+    color: white;
+}
+
+hr {
+    border: 1px solid var(--light-blue-bg);
+    margin: 30px 0;
+}
+
+/* hide dashboard/logout when user inactive (body gets "idle" class via JS) */
+body.idle nav a[href="dashboard.php"],
+body.idle nav a[href="logout.php"] {
+    display: none;
+}
